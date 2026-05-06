@@ -18,69 +18,51 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+# ── Custom CSS ──────────────────────────────────────────────────────────────────
+st.markdown("""
+    <style>
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    header {visibility: hidden;}
+    </style>
+    """, unsafe_allow_html=True)
+
 # ── Sidebar Navigation ──────────────────────────────────────────────────────────
 with st.sidebar:
     st.markdown("## 🏭 Smart Warehouse")
     st.markdown("**Inventory Optimization System**")
     st.divider()
 
-    page = st.radio(
-        "Navigate",
-        [
-            "🏠 Dashboard",
-            "📋 Inventory",
-            "🔍 Binary Search",
-            "⚡ Sorting",
-            "🚀 Optimization",
-            "📊 Analytics",
-            "🏔️ Heap & Priority Queue",
-            "📚 Algorithm Explanations",
-        ],
-        label_visibility="collapsed",
-    )
+    if "page" not in st.session_state:
+        st.session_state.page = "🏠 Dashboard"
+
+    if st.button("🏠 Dashboard", use_container_width=True):
+        st.session_state.page = "🏠 Dashboard"
+    if st.button("📋 Inventory", use_container_width=True):
+        st.session_state.page = "📋 Inventory"
+    if st.button("🚀 Optimization", use_container_width=True):
+        st.session_state.page = "🚀 Optimization"
+    if st.button("📊 Analytics", use_container_width=True):
+        st.session_state.page = "📊 Analytics"
+
+    page = st.session_state.page
 
     st.divider()
-    st.markdown("**📐 Algorithms Used**")
-    st.markdown("""
-- 🔍 Binary Search `O(log n)`
-- ⚡ Quick Sort `O(n log n)`
-- 🔀 Merge Sort `O(n log n)`
-- 🎒 Knapsack DP `O(n·W)`
-- 🏪 Greedy `O(n log n)`
-- 🏔️ Heap/PQ `O(log n)`
-""")
-    st.divider()
-    st.caption("DAA Mini Project — Smart Warehouse")
+    st.caption("Smart Warehouse Management System")
 
 # ── Page Routing ────────────────────────────────────────────────────────────────
 if page == "🏠 Dashboard":
-    from pages.dashboard import render
+    from modules.dashboard import render
     render()
 
 elif page == "📋 Inventory":
-    from pages.inventory import render
-    render()
-
-elif page == "🔍 Binary Search":
-    from pages.search import render
-    render()
-
-elif page == "⚡ Sorting":
-    from pages.sorting_page import render
+    from modules.inventory import render
     render()
 
 elif page == "🚀 Optimization":
-    from pages.optimization import render
+    from modules.optimization import render
     render()
 
 elif page == "📊 Analytics":
-    from pages.analytics import render
-    render()
-
-elif page == "🏔️ Heap & Priority Queue":
-    from pages.heap_page import render
-    render()
-
-elif page == "📚 Algorithm Explanations":
-    from pages.algorithm_explanations import render
+    from modules.analytics import render
     render()
