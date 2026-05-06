@@ -1,45 +1,61 @@
-# [Project name]
+# Smart Warehouse Inventory Optimization System
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A DAA mini project demonstrating 6 real-world algorithms (Binary Search, Quick Sort, Merge Sort, 0/1 Knapsack DP, Greedy, Heap/PQ) through an interactive warehouse management system inspired by Amazon fulfillment centers.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `cd warehouse_optimizer && streamlit run app.py` — run the Streamlit app (port 5000)
+- Workflow: **Smart Warehouse App** — starts automatically
+- Required env: none (CSV-backed, no database required)
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Python 3.11, Streamlit, Pandas, Plotly, NumPy
+- Data: CSV flat file (`warehouse_optimizer/data/products.csv`)
+- No database, no external APIs
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+```
+warehouse_optimizer/
+├── app.py                     # Entry point + sidebar navigation
+├── data/products.csv          # 50 preloaded warehouse products
+├── algorithms/
+│   ├── binary_search.py       # Binary search + linear comparison
+│   ├── sorting.py             # Quick sort + merge sort
+│   ├── knapsack.py            # 0/1 Knapsack DP
+│   ├── greedy.py              # Greedy shelf zone allocation
+│   └── heap_priority.py       # Min/Max heap, priority queue
+├── utils/data_manager.py      # CRUD on CSV, statistics
+├── pages/                     # One file per page/module
+└── .streamlit/config.toml     # Port 5000, headless
+```
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- CSV-backed storage for zero-dependency portability (no DB setup for demo)
+- Each algorithm module is standalone and importable independently
+- `applymap` → `map` on pandas Styler (breaking change in pandas 2.x)
+- Streamlit page routing via sidebar `st.radio` + explicit imports per branch
+- Weight scaled ×100 in Knapsack to handle float weights as integers in DP table
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
-
-## User preferences
-
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- **Dashboard:** KPI cards, demand distribution, low stock alerts, scatter plots
+- **Inventory:** Full CRUD (add/edit/delete/filter) with color-coded demand levels
+- **Binary Search:** Step-by-step trace, binary vs linear comparison chart
+- **Sorting:** Quick Sort / Merge Sort with sort-op log and complexity charts
+- **Optimization:** Knapsack truck loading (DP table) + Greedy shelf allocation
+- **Analytics:** Heatmaps, price ranges, stock health, value density
+- **Heap/PQ:** Min-heap restock alerts, Max-heap dispatch priority queue
+- **Algorithm Explanations:** Educational reference for all 6 algorithms
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Use `.map()` not `.applymap()` on pandas Styler objects (pandas ≥ 2.x)
+- Streamlit app must be run from inside `warehouse_optimizer/` dir or the config.toml is not found
+- Python path is set via `sys.path.insert(0, ...)` in app.py so page imports work
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- `warehouse_optimizer/README.md` — full project documentation with installation steps

@@ -1,0 +1,51 @@
+product_id,product_name,weight,value,quantity,demand_level,category,shelf_location
+P001,Apple MacBook Pro 16",2.1,2499,12,High,Laptops,A1
+P002,Dell XPS 15,1.9,1899,18,High,Laptops,A2
+P003,HP Pavilion 14,1.6,749,25,Medium,Laptops,A3
+P004,Lenovo ThinkPad X1,1.4,1599,14,High,Laptops,A4
+P005,ASUS ROG Zephyrus,2.3,1799,8,Medium,Laptops,A5
+P006,Samsung Galaxy S24 Ultra,0.23,1299,45,High,Mobile Phones,B1
+P007,iPhone 15 Pro Max,0.22,1199,60,High,Mobile Phones,B2
+P008,Google Pixel 8 Pro,0.21,999,30,High,Mobile Phones,B3
+P009,OnePlus 12,0.19,699,40,Medium,Mobile Phones,B4
+P010,Xiaomi 14 Pro,0.20,799,35,Medium,Mobile Phones,B5
+P011,Apple USB-C 140W Charger,0.18,99,120,High,Chargers,C1
+P012,Samsung 65W Fast Charger,0.14,49,200,High,Chargers,C2
+P013,Anker 100W GaN Charger,0.16,69,180,High,Chargers,C3
+P014,Belkin 3-Port 67W Charger,0.22,79,90,Medium,Chargers,C4
+P015,UGREEN 65W Charger,0.15,45,150,Medium,Chargers,C5
+P016,Nike Air Max 270,0.9,150,80,High,Shoes,D1
+P017,Adidas Ultraboost 23,0.85,180,65,High,Shoes,D2
+P018,Puma RS-X,0.8,120,90,Medium,Shoes,D3
+P019,New Balance 990v5,0.95,175,55,Medium,Shoes,D4
+P020,Converse Chuck Taylor,0.7,85,100,Low,Shoes,D5
+P021,Apple Watch Series 9,0.07,399,70,High,Watches,E1
+P022,Samsung Galaxy Watch 6,0.08,299,80,High,Watches,E2
+P023,Garmin Fenix 7,0.09,699,35,Medium,Watches,E3
+P024,Fitbit Sense 2,0.06,249,60,Medium,Watches,E4
+P025,Fossil Gen 6,0.07,199,45,Low,Watches,E5
+P026,Sony WH-1000XM5,0.25,399,55,High,Headphones,F1
+P027,Apple AirPods Pro 2nd Gen,0.06,249,90,High,Headphones,F2
+P028,Bose QuietComfort 45,0.24,329,50,High,Headphones,F3
+P029,Jabra Evolve2 85,0.28,449,30,Medium,Headphones,F4
+P030,Sennheiser Momentum 4,0.23,349,40,Medium,Headphones,F5
+P031,Samsung Galaxy Tab S9,0.5,799,40,High,Tablets,G1
+P032,Apple iPad Pro 12.9",0.68,1099,35,High,Tablets,G2
+P033,Lenovo Tab P12 Pro,0.55,699,25,Medium,Tablets,G3
+P034,Microsoft Surface Pro 9,0.87,1299,20,Medium,Tablets,G4
+P035,Amazon Fire HD 10,0.47,149,75,Low,Tablets,G5
+P036,Levi's 511 Slim Jeans,0.55,89,120,Medium,Clothing,H1
+P037,Nike Dri-FIT T-Shirt,0.2,45,200,High,Clothing,H2
+P038,Adidas Track Jacket,0.35,120,90,Medium,Clothing,H3
+P039,The North Face Puffer Jacket,0.85,299,50,High,Clothing,H4
+P040,Uniqlo Ultra Light Down,0.3,99,100,Medium,Clothing,H5
+P041,Basmati Rice 5kg,5.0,12,300,High,Grocery,I1
+P042,Olive Oil Extra Virgin 1L,1.0,18,250,High,Grocery,I2
+P043,Himalayan Pink Salt 1kg,1.0,8,400,Medium,Grocery,I3
+P044,Organic Honey 500g,0.65,15,350,Medium,Grocery,I4
+P045,Whey Protein Powder 2kg,2.0,55,150,High,Grocery,I5
+P046,Anker PowerCore 26800,0.45,79,110,High,Accessories,J1
+P047,Logitech MX Master 3,0.14,99,95,High,Accessories,J2
+P048,Samsung T7 SSD 1TB,0.06,129,85,High,Accessories,J3
+P049,Corsair K95 Keyboard,1.1,199,60,Medium,Accessories,J4
+P050,Dell 27 4K Monitor,6.2,499,30,Medium,Accessories,J5
